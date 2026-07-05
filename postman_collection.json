@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "Order Inventory System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8081/api/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Priya Sharma\",\n  \"productId\": 1,\n  \"productName\": \"Wireless Mouse\",\n  \"quantity\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Order By Id",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/orders/1"
+      }
+    },
+    {
+      "name": "Get All Orders",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/orders"
+      }
+    },
+    {
+      "name": "Cancel Order",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8081/api/orders/1"
+      }
+    },
+    {
+      "name": "Get All Products",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/products"
+      }
+    },
+    {
+      "name": "Get Product By Id",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/products/1"
+      }
+    },
+    {
+      "name": "Add Product",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Laptop Stand\",\n  \"stockQuantity\": 40,\n  \"lowStockThreshold\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "Update Stock",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/products/1/stock",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantity\": 100\n}"
+        }
+      }
+    }
+  ]
+}
